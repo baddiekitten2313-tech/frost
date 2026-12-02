@@ -3,6 +3,8 @@ on: workflow_dispatch
 jobs:
   build:
     runs-on: windows-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     defaults:
       run:
         working-directory: frost-launcher
@@ -14,4 +16,7 @@ jobs:
       - run: npm run build
       - run: npx electron-builder --win --publish never
       - uses: actions/upload-artifact@v4
-        with: { name: frost-launcher-exe, path: frost-launcher/release/*.exe }
+        if: always()
+        with:
+          name: frost-launcher-exe
+          path: frost-launcher/release/*.exe
