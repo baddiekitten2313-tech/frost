@@ -3,6 +3,9 @@ on: workflow_dispatch
 jobs:
   build:
     runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: frost-launcher
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -11,4 +14,4 @@ jobs:
       - run: npm run build
       - run: npx electron-builder --win
       - uses: actions/upload-artifact@v4
-        with: { name: frost-launcher-exe, path: release/*.exe }
+        with: { name: frost-launcher-exe, path: frost-launcher/release/*.exe }
